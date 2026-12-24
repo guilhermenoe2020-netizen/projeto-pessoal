@@ -199,7 +199,12 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    if (stateQuery.data && data === null) applyServerState(stateQuery.data);
+    if (stateQuery.data && data === null) {
+      applyServerState(stateQuery.data);
+      // A sessão pode ter sido limpa na renovação (token vencido sem
+      // refresh válido): o rótulo da conta acompanha a sessão real.
+      setAccount(api.sessionEmail());
+    }
   }, [stateQuery.data, data, applyServerState]);
 
   useEffect(() => {
@@ -712,6 +717,9 @@ function LoginForm({ ctx }: { ctx: UiCtx }) {
     try {
       const userEmail = await api.signIn(email.trim(), password);
       ctx.setAccount(userEmail);
+      // Sem isto, as imagens já carregadas sem sessão continuavam
+      // indisponíveis até recarregar a página (principalmente no celular).
+      ctx.applyServerState(await api.getState({}));
       ctx.setModal(null);
       ctx.toast("Login realizado com sucesso.");
     } catch (error) {
@@ -730,6 +738,7 @@ function LoginForm({ ctx }: { ctx: UiCtx }) {
         return;
       }
       ctx.setAccount(userEmail);
+      ctx.applyServerState(await api.getState({}));
       ctx.setModal(null);
       ctx.toast("Conta criada e login realizado com sucesso.");
     } catch (error) {
@@ -1993,7 +2002,7 @@ function NoteImageCard({ image, src, onOpen, onRemove, onReplace }: {
         <div className="note-image-unavailable">
           <Icon name="image" />
           <span>Imagem indisponível</span>
-          <span className="note-image-unavailable-sub">O link dela expirou no sistema antigo.</span>
+          <span className="note-image-unavailable-sub">Entre na sua conta para carregar, ou reenvie o arquivo.</span>
           <button className="btn btn-sm btn-secondary" type="button"
             aria-label={`Reenviar imagem ${image.name}`} onClick={onReplace}>
             <Icon name="upload" /> Reenviar imagem
@@ -2027,7 +2036,7 @@ function ImageDetailBody({ image, src, onReplace }: {
     <div className="image-detail-view">
       {unavailable ? (
         <>
-          <p className="muted">Imagem indisponível: o link dela expirou no sistema antigo. Reenvie o arquivo para ela voltar — a nova fica guardada e não expira.</p>
+          <p className="muted">Imagem indisponível: entre na sua conta para ela carregar do Supabase. Se continuar assim logado, reenvie o arquivo — a nova fica guardada e não expira.</p>
           <button className="btn btn-primary" type="button" onClick={onReplace}>
             <Icon name="upload" /> Reenviar imagem
           </button>
@@ -2068,6 +2077,14 @@ function NoteEditorView({ ctx, id }: { ctx: UiCtx; id: string | null }) {
 
   const page = draft.pages.find((p) => p.id === pageId) ?? draft.pages[0];
   const looksLikeCode = page ? isNoteCode(page.content) : false;
+
+  // Trocar para uma página com imagem mostra as imagens dela. No celular
+  // o modo foco esconde a barra com "Mostrar imagens", então sem isto a
+  // imagem de outra página ficava inacessível sem abrir as Opções.
+  useEffect(() => {
+    if ((page?.images.length ?? 0) > 0) setImagesVisible(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pageId]);
 
   const updatePage = (patch: Partial<NoteItem["pages"][number]>) => {
     if (!page) return;

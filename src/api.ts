@@ -251,6 +251,13 @@ async function imageUrls(data: DevStudyData): Promise<Record<string, string>> {
   }
   const local = loadLocalImages();
   const urls: Record<string, string> = {};
+  // Sessão guardada pode ter o access_token vencido (comum no celular,
+  // que fica dias sem abrir): renova antes de assinar, senão o Storage
+  // recusa e a imagem aparece indisponível mesmo logado. Se a renovação
+  // falhar, a sessão é limpa e a tela volta a pedir login.
+  if (supabaseConfigured() && readSession()) {
+    try { await freshSession(); } catch { /* sem sessão válida: assina como anon e falha honesto */ }
+  }
   await Promise.all([...keys].map(async (key) => {
     if (local[key]) { urls[key] = local[key]; return; }
     if (supabaseConfigured() && key.includes("/")) {
