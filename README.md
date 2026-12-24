@@ -7,9 +7,9 @@
 [![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat&logo=vercel&logoColor=white)](https://vercel.com/)
 [![Render](https://img.shields.io/badge/Render-46E3B7?style=flat&logo=render&logoColor=black)](https://render.com/)
 
-**Organizador pessoal de estudos para devs.**
+**Organizador pessoal de estudos de programação.**
 
-Criei o DevStudy para juntar em um lugar só o que eu uso para estudar programação: códigos, anotações, matérias, materiais e metas. Fiz em React e TypeScript, com os dados no Supabase e um assistente de IA para tirar dúvidas enquanto estudo.
+Aplicação web desenvolvida em React e TypeScript com o objetivo de organizar meus estudos de programação, utilizando o Supabase para salvar os dados e um assistente de IA para tirar dúvidas durante os estudos.
 
 ## Demonstração
 
@@ -93,9 +93,8 @@ devstudy/
 ## Implantação
 
 **Front-end:** Vercel
-**Back-end:** Supabase (autenticação, banco e Storage) e Render (IA)
 
-As variáveis de ambiente ficam cadastradas em **Settings → Environment Variables** do projeto no Vercel; nenhum valor vai para o repositório.
+**Back-end:** Supabase (autenticação, banco e Storage) e Render (IA)
 
 ## Como executar o projeto
 
@@ -129,6 +128,8 @@ Pré-requisitos: [Node.js](https://nodejs.org/) e um projeto no Supabase.
    ```
 
    > Nunca coloque a chave `service_role` do Supabase nem a chave da IA no front-end. A chave da IA fica somente no servidor (Render). Sem as variáveis, o site abre e salva no navegador; login, nuvem e IA ligam quando elas entram.
+   > 
+   > O assistente de IA depende de um serviço próprio que desenvolvi e hospedei no Render. Para usar a IA ao clonar o projeto, é preciso criar um serviço equivalente e configurar a variável VITE_AI_API_URL.
 
 5. Rode em desenvolvimento:
 
@@ -141,7 +142,3 @@ Pré-requisitos: [Node.js](https://nodejs.org/) e um projeto no Supabase.
    ```bash
    npm run build
    ```
-
-## Licença
-
-Projeto pessoal, feito para estudo e uso próprio.
