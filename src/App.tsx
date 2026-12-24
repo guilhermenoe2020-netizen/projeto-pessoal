@@ -11,7 +11,7 @@ import { fileToBase64 as sdkFileToBase64 } from "./platform";
 import { api, type ApiResponse } from "./api";
 import {
   EMOJIS, LANGUAGES, SUBJECT_STATUSES, THEMES, addHistory, codeToMarkdown,
-  downloadTextFile, driveDirectUrl, driveThumbnailUrl, extractYoutubeId,
+  downloadTextFile, drivePreviewUrl, driveThumbnailUrl, extractYoutubeId,
   formatDateTime, globalSearch, guessTitleFromUrl, historyIconName, isNoteCode,
   isSafeUrl, normalizeUrl, noteToMarkdown, nowISO, slugFileName, statusInfo,
   tokenizeNoteCode, uid,
@@ -2996,6 +2996,15 @@ function BookReaderView({ ctx, id }: { ctx: UiCtx; id: string | null }) {
     updateBook({ currentPage: clamped });
   };
 
+  const drivePreview = drivePreviewUrl(book.url);
+  const saveManualPage = () => {
+    const target = Math.max(1, Math.floor(Number(pageInput)) || 1);
+    setPage(target);
+    setPageInput(String(target));
+    updateBook({ currentPage: target });
+    ctx.toast(`Progresso salvo na página ${target}.`);
+  };
+
   const bookmarked = book.bookmarks.some((b) => b.page === page);
   const toggleBookmark = () => {
     if (bookmarked) {
@@ -3023,7 +3032,7 @@ function BookReaderView({ ctx, id }: { ctx: UiCtx; id: string | null }) {
   };
 
   return (
-    <section className="view view-fill">
+    <section id="view-book-reader" className={`view view-fill${drivePreview ? " drive-fallback" : ""}`}>
       <div className="editor-topbar reader-topbar">
         <button className="btn btn-ghost" type="button"
           onClick={() => { ctx.setMaterialTab("book"); ctx.navigate("materials"); }}>
@@ -3044,10 +3053,19 @@ function BookReaderView({ ctx, id }: { ctx: UiCtx; id: string | null }) {
 
       <div className="reader-body">
         <div className="reader-canvas-wrap">
+          {drivePreview ? (
+            <iframe
+              className="reader-drive-frame"
+              src={drivePreview}
+              title={`Leitor do livro ${book.title}`}
+              allow="autoplay"
+              allowFullScreen
+            />
+          ) : (
           <div className="reader-pdf" style={{ width: `${zoom}%`, maxWidth: zoom > 100 ? "none" : 900 }}>
             <PdfViewer
               key={readerKey}
-              src={driveDirectUrl(book.url)}
+              src={book.url}
               ariaLabel={`Leitor do livro ${book.title}`}
               initialPage={page}
               labels={{
@@ -3062,6 +3080,7 @@ function BookReaderView({ ctx, id }: { ctx: UiCtx; id: string | null }) {
               }}
             />
           </div>
+          )}
         </div>
         {showBookmarks && (
           <aside className="bookmarks-panel">
@@ -3088,6 +3107,18 @@ function BookReaderView({ ctx, id }: { ctx: UiCtx; id: string | null }) {
       </div>
 
       <div className="reader-controls">
+        {drivePreview && (
+          <div className="reader-fallback-hint">
+            <span>Preview do Google Drive: role para ler aqui mesmo. Informe a página onde parou para salvar seu progresso e usar os marcadores.</span>
+            <span className="reader-manual-page">
+              <label htmlFor="readerManualPageInput">Página:</label>
+              <input type="number" id="readerManualPageInput" className="input select-sm" min={1}
+                value={pageInput} onChange={(e) => setPageInput(e.target.value)}
+                onKeyDown={(e) => { if (e.key === "Enter") saveManualPage(); }} />
+              <button className="btn btn-secondary btn-sm" type="button" onClick={saveManualPage}>Salvar página</button>
+            </span>
+          </div>
+        )}
         <button className="btn btn-secondary btn-sm" type="button" onClick={() => goToPage(page - 1)}>← Anterior</button>
         <div className="reader-page-input">
           <label htmlFor="readerPageInput">Página:</label>

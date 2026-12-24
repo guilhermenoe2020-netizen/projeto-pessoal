@@ -33,7 +33,17 @@ export function PdfViewer({ src, ariaLabel, initialPage, labels }: {
     let cancelled = false;
     setLoading(true);
     setError("");
-    pdfjs.getDocument(src).promise
+    // Direto primeiro; se o servidor bloquear a leitura (CORS), tenta
+    // pelo proxy do próprio site (/api/pdf-proxy no Vercel).
+    const load = async () => {
+      try {
+        return await pdfjs.getDocument(src).promise;
+      } catch (directError) {
+        if (!/^https?:\/\//i.test(src)) throw directError;
+        return pdfjs.getDocument(`/api/pdf-proxy?url=${encodeURIComponent(src)}`).promise;
+      }
+    };
+    load()
       .then((loaded) => { if (!cancelled) { setDoc(loaded); setPage(Math.min(initialPage, loaded.numPages)); } })
       .catch(() => { if (!cancelled) setError(labels.loadError); })
       .finally(() => { if (!cancelled) setLoading(false); });

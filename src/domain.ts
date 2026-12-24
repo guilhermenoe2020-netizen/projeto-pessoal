@@ -172,6 +172,12 @@ export function driveDirectUrl(url: string): string {
   const fileId = extractDriveFileId(url);
   return fileId ? `https://drive.google.com/uc?export=download&id=${fileId}` : url;
 }
+/** Preview embutido do Drive: lê dentro do app, sem baixar o arquivo
+ *  (o download direto é bloqueado por CORS no PDF.js). */
+export function drivePreviewUrl(url: string): string | null {
+  const fileId = extractDriveFileId(url);
+  return fileId ? `https://drive.google.com/file/d/${fileId}/preview` : null;
+}
 export function driveThumbnailUrl(url: string): string {
   const fileId = extractDriveFileId(url);
   return fileId ? `https://drive.google.com/thumbnail?id=${fileId}&sz=w400` : "";
