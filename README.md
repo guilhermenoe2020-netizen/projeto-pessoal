@@ -7,11 +7,9 @@
 [![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat&logo=vercel&logoColor=white)](https://vercel.com/)
 [![Render](https://img.shields.io/badge/Render-46E3B7?style=flat&logo=render&logoColor=black)](https://render.com/)
 
-**Organizador pessoal de estudos para devs** — códigos, anotações, matérias, materiais e metas em um universo visual.
+**Organizador pessoal de estudos para devs.**
 
-Projeto pessoal criado para organizar meus estudos e praticar conceitos de front-end, arquitetura, segurança e integração com Supabase e IA. O foco é o uso no computador, com adaptação mínima para celular.
-
-**No ar:** https://devstudy-steel.vercel.app
+Criei o DevStudy para juntar em um lugar só o que eu uso para estudar programação: códigos, anotações, matérias, materiais e metas. Fiz em React e TypeScript, com os dados no Supabase e um assistente de IA para tirar dúvidas enquanto estudo.
 
 ## Demonstração
 
@@ -94,7 +92,7 @@ devstudy/
 
 ## Implantação
 
-**Front-end:** Vercel — https://devstudy-steel.vercel.app
+**Front-end:** Vercel
 **Back-end:** Supabase (autenticação, banco e Storage) e Render (IA)
 
 As variáveis de ambiente ficam cadastradas em **Settings → Environment Variables** do projeto no Vercel; nenhum valor vai para o repositório.
