@@ -7,6 +7,7 @@
 [![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat&logo=vercel&logoColor=white)](https://vercel.com/)
 [![Render](https://img.shields.io/badge/Render-46E3B7?style=flat&logo=render&logoColor=black)](https://render.com/)
 
+
 **Organizador pessoal de estudos de programação.**
 
 Aplicação web desenvolvida em React e TypeScript com o objetivo de organizar meus estudos de programação, utilizando o Supabase para salvar os dados e um assistente de IA para tirar dúvidas durante os estudos.
@@ -15,19 +16,19 @@ Aplicação web desenvolvida em React e TypeScript com o objetivo de organizar m
 
 ### Início — Universo de matérias
 
-<img src="img/inicio.png" alt="DevStudy - Início com universo de matérias, atividade da semana e metas" width="900">
+<img src="img/inicio.png" alt="DevStudy - Início com universo de matérias, atividade da semana e metas" width="650">
 
 ### Anotações
 
-<img src="img/anotacoes.png" alt="DevStudy - Anotações organizadas por matéria" width="900">
+<img src="img/anotacoes.png" alt="DevStudy - Anotações organizadas por matéria" width="650">
 
 ### Editor de código
 
-<img src="img/codigos.png" alt="DevStudy - Editor de código em tela grande, com linhas numeradas" width="900">
+<img src="img/codigos.png" alt="DevStudy - Editor de código em tela grande, com linhas numeradas" width="650">
 
 ### Assistente de IA
 
-<img src="img/assistente.png" alt="DevStudy - Assistente de IA para dúvidas de estudo" width="900">
+<img src="img/assistente.png" alt="DevStudy - Assistente de IA para dúvidas de estudo" width="650">
 
 ## Funcionalidades
 
@@ -93,8 +94,9 @@ devstudy/
 ## Implantação
 
 **Front-end:** Vercel
-
 **Back-end:** Supabase (autenticação, banco e Storage) e Render (IA)
+
+As variáveis de ambiente ficam cadastradas em **Settings → Environment Variables** do projeto no Vercel; nenhum valor vai para o repositório.
 
 ## Como executar o projeto
 
@@ -128,8 +130,8 @@ Pré-requisitos: [Node.js](https://nodejs.org/) e um projeto no Supabase.
    ```
 
    > Nunca coloque a chave `service_role` do Supabase nem a chave da IA no front-end. A chave da IA fica somente no servidor (Render). Sem as variáveis, o site abre e salva no navegador; login, nuvem e IA ligam quando elas entram.
-   > 
-   > O assistente de IA depende de um serviço próprio que desenvolvi e hospedei no Render. Para usar a IA ao clonar o projeto, é preciso criar um serviço equivalente e configurar a variável VITE_AI_API_URL.
+   >
+   > O assistente de IA depende de um serviço próprio que desenvolvi e hospedei no Render. Para usar a IA ao clonar o projeto, é preciso criar um serviço equivalente e configurar a variável `VITE_AI_API_URL`.
 
 5. Rode em desenvolvimento:
 
@@ -142,3 +144,7 @@ Pré-requisitos: [Node.js](https://nodejs.org/) e um projeto no Supabase.
    ```bash
    npm run build
    ```
+
+## Licença
+
+Projeto pessoal, feito para estudo e uso próprio.
