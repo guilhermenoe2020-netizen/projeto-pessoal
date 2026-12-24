@@ -94,6 +94,7 @@ devstudy/
 ## Implantação
 
 **Front-end:** Vercel
+
 **Back-end:** Supabase (autenticação, banco e Storage) e Render (IA)
 
 As variáveis de ambiente ficam cadastradas em **Settings → Environment Variables** do projeto no Vercel; nenhum valor vai para o repositório.
@@ -144,7 +145,3 @@ Pré-requisitos: [Node.js](https://nodejs.org/) e um projeto no Supabase.
    ```bash
    npm run build
    ```
-
-## Licença
-
-Projeto pessoal, feito para estudo e uso próprio.
