@@ -2210,7 +2210,9 @@ function NoteEditorView({ ctx, id }: { ctx: UiCtx; id: string | null }) {
   };
 
   const imageSrc = (image: NoteItem["pages"][number]["images"][number]) =>
-    (image.blobKey ? ctx.imageUrls[image.blobKey] : undefined) ?? (isSafeUrl(image.src) ? image.src : "");
+    (image.storagePath ? ctx.imageUrls[image.storagePath] : undefined)
+    ?? (image.blobKey ? ctx.imageUrls[image.blobKey] : undefined)
+    ?? (isSafeUrl(image.src) ? image.src : "");
 
   const openImage = (imageId: string) => {
     const image = page.images.find((i) => i.id === imageId);

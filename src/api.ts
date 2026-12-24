@@ -44,6 +44,25 @@ function counts(data: DevStudyData): Counts {
   };
 }
 
+/** Extrai o caminho no Storage de qualquer formato guardado:
+ *  storagePath/blobKey puros, URL assinada antiga, pública ou autenticada. */
+export function storagePathFrom(value: unknown): string | null {
+  if (typeof value !== "string" || !value.trim()) return null;
+  const raw = value.trim();
+  const marker = "/storage/v1/object/";
+  const at = raw.indexOf(marker);
+  if (at >= 0) {
+    const rest = raw.slice(at + marker.length).split(/[?#]/)[0] ?? "";
+    const parts = rest.split("/").filter(Boolean).map((x) => { try { return decodeURIComponent(x); } catch { return x; } });
+    if (parts.length >= 3 && ["sign", "public", "authenticated"].includes(parts[0] ?? "")) {
+      return parts.slice(2).join("/") || null;
+    }
+    return null;
+  }
+  if (/^https?:\/\//i.test(raw) || raw.startsWith("data:") || raw.startsWith("blob:")) return null;
+  return raw.replace(/^\/+/, "") || null;
+}
+
 /** Aceita o formato atual e o do sistema antigo (null onde hoje é ""). */
 export function normalizeData(raw: unknown): DevStudyData | null {
   if (!raw || typeof raw !== "object") return null;
@@ -70,11 +89,15 @@ export function normalizeData(raw: unknown): DevStudyData | null {
       .map((p: Record<string, unknown>) => ({
         id: text(p.id), title: text(p.title), content: text(p.content),
         images: Array.isArray(p.images)
-          ? (p.images as Record<string, unknown>[]).map((im) => ({
-              id: text(im.id), name: text(im.name) || "Imagem da anotação", src: text(im.src),
-              blobKey: typeof im.blobKey === "string" ? im.blobKey : null,
-              storagePath: typeof im.storagePath === "string" ? im.storagePath : null,
-            }))
+          ? (p.images as Record<string, unknown>[]).map((im) => {
+              const path = storagePathFrom(im.storagePath) ?? storagePathFrom(im.blobKey) ?? storagePathFrom(im.src);
+              return {
+                id: text(im.id), name: text(im.name) || "Imagem da anotação",
+                src: path ? "" : text(im.src),
+                blobKey: path ?? (typeof im.blobKey === "string" ? im.blobKey : null),
+                storagePath: path,
+              };
+            })
           : [],
       })),
   }));
@@ -304,9 +327,10 @@ async function loadFromCloudTables(userId: string): Promise<DevStudyData> {
         images: (rows.note_images ?? []).filter((im) => im.page_id === p.id)
           .sort((a, b) => Number(a.position ?? 0) - Number(b.position ?? 0))
           .map((im) => ({
-            id: s(im.id), name: s(im.name), src: s(im.source_url),
-            blobKey: typeof im.storage_path === "string" ? im.storage_path : null,
-            storagePath: typeof im.storage_path === "string" ? im.storage_path : null,
+            id: s(im.id), name: s(im.name),
+            src: storagePathFrom(im.storage_path) ?? storagePathFrom(im.source_url) ? "" : s(im.source_url),
+            blobKey: storagePathFrom(im.storage_path) ?? storagePathFrom(im.source_url),
+            storagePath: storagePathFrom(im.storage_path) ?? storagePathFrom(im.source_url),
           })),
       })),
   }));
