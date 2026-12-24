@@ -3483,34 +3483,6 @@ function SettingsView({ ctx }: { ctx: UiCtx }) {
         )}
       </div>
 
-      <div className="settings-section">
-        <h2 className="settings-title">Hospedar no Vercel</h2>
-        <p className="settings-desc">
-          A cópia para hospedar é este mesmo DevStudy (mesma tela, mesmos botões e funções),
-          em projeto Vite + React pronto para o Vercel. Só muda o que fica por trás:
-          aqui os dados ficam no servidor do espaço; lá, login, tabelas, sync e imagens
-          ligam no seu <strong>Supabase</strong> e o assistente de IA no seu backend do{" "}
-          <strong>Render</strong>.
-        </p>
-        <div className="preview-note">
-          <strong>Para publicar (2 minutos):</strong>
-          <ol style={{ margin: "8px 0 8px 18px", lineHeight: 1.7 }}>
-            <li>Esta pasta já é o projeto: suba ela no seu repositório privado do GitHub.</li>
-            <li>No Vercel: <strong>Add New → Project</strong>, escolha o repositório e clique em <strong>Deploy</strong> (ele reconhece Vite sozinho).</li>
-            <li>Em <strong>Settings → Environment Variables</strong> do projeto no Vercel, cadastre as três variáveis abaixo e faça <strong>Redeploy</strong>.</li>
-          </ol>
-          <code style={{ display: "block", whiteSpace: "pre-wrap", lineHeight: 1.7 }}>
-            {"VITE_SUPABASE_URL=\nVITE_SUPABASE_ANON_KEY=\nVITE_AI_API_URL="}
-          </code>
-          <span>
-            Os valores são os mesmos que você já usa: URL e chave <em>anon public</em> do Supabase
-            (Project Settings → API) e a URL do seu serviço no Render, sem barra no final.
-            Nunca use a chave <em>service_role</em>. Sem as variáveis o site abre e funciona
-            salvando no navegador; login, nuvem e IA ligam quando elas entram.
-          </span>
-        </div>
-      </div>
-
       <div className="settings-section danger-zone">
         <h2 className="settings-title">Zona de perigo</h2>
         <p className="settings-desc">Esta ação remove permanentemente todos os dados do DevStudy.</p>
