@@ -128,7 +128,7 @@ Pré-requisitos: [Node.js](https://nodejs.org/) e um projeto no Supabase.
    VITE_AI_API_URL=https://seu-servico.onrender.com
    ```
 
-   > Nunca coloque a chave `service_role` do Supabase nem a chave da IA no front-end. A chave da IA fica somente no servidor (Render). Sem as variáveis, o site abre e salva no navegador; login, nuvem e IA ligam quando elas entram.
+   > Sem as variáveis, o site abre e salva no navegador; login, nuvem e IA ligam quando elas entram.
    >
    > O assistente de IA depende de um serviço próprio que desenvolvi e hospedei no Render. Para usar a IA ao clonar o projeto, é preciso criar um serviço equivalente e configurar a variável `VITE_AI_API_URL`.
 
